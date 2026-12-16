@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optic-kv"
+version = "0.1.0"
+description = "OPTIC-KV — Mechanistic layer-selective VLM image-KV eviction preserving mid-network visual reading and late caption re-read circuits"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "LUNICITY AI" },
+]
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "transformers>=4.45",
+    "safetensors>=0.4",
+]
+keywords = [
+    "vlm",
+    "kv-cache",
+    "eviction",
+    "multimodal",
+    "qwen2.5-vl",
+    "inference",
+    "pytorch",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/shaperotationcorporation/OPTIC-KV"
+Repository = "https://github.com/shaperotationcorporation/OPTIC-KV"
+Issues = "https://github.com/shaperotationcorporation/OPTIC-KV/issues"
+
+[project.scripts]
+optic-kv = "optic_kv.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["optic_kv*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
